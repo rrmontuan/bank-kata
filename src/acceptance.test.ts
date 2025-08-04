@@ -2,7 +2,7 @@ import { CreateAccount } from "./application/usecase/CreateAccount";
 import { Deposit } from "./application/usecase/Deposit";
 import { PrintStatement } from "./application/usecase/PrintStatement";
 import { Withdraw } from "./application/usecase/Withdraw";
-import { ConsolePrinter } from "./infrastructure/output/ConsolePrinter";
+import { ConsoleTerminal } from "./infrastructure/output/ConsoleTerminal";
 import { InMemoryAccountRepository } from "./infrastructure/repository/InMemoryAccountRepository";
 import { InMemoryTransactionRepository } from "./infrastructure/repository/InMemoryTransactionRepository";
 
@@ -20,14 +20,14 @@ describe("Acceptance Test", () => {
     await deposit.execute({ accountId: account.id, amount: 2000 });
     await withdraw.execute({ accountId: account.id, amount: 500 });
 
-    const console = new ConsolePrinter();
-    const printStatementSpy = jest.spyOn(console, "printStatement");
+    const console = new ConsoleTerminal();
+    const printLineSpy = jest.spyOn(console, "printLine");
 
     await printStatement.execute({ accountId: account.id });
 
-    expect(printStatementSpy).toHaveBeenNthCalledWith(1, "Date || Amount || Balance");
-    expect(printStatementSpy).toHaveBeenNthCalledWith(2, "14/01/2012 || -500 || 2500");
-    expect(printStatementSpy).toHaveBeenNthCalledWith(3, "13/01/2012 || 2000 || 3000");
-    expect(printStatementSpy).toHaveBeenNthCalledWith(4, "10/01/2012 || 1000 || 1000");
+    expect(printLineSpy).toHaveBeenNthCalledWith(1, "Date || Amount || Balance");
+    expect(printLineSpy).toHaveBeenNthCalledWith(2, "14/01/2012 || -500 || 2500");
+    expect(printLineSpy).toHaveBeenNthCalledWith(3, "13/01/2012 || 2000 || 3000");
+    expect(printLineSpy).toHaveBeenNthCalledWith(4, "10/01/2012 || 1000 || 1000");
   });
 });
