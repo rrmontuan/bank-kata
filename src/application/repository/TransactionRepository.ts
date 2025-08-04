@@ -2,5 +2,5 @@ import { Transaction } from "../../domain/entity/Transaction";
 
 export interface TransactionRepository {
   save(transaction: Transaction): Promise<void>
-  getAllByAccountId(accountId: string): Promise<Transaction[]>
+  findAllByAccountId(accountId: string): Promise<Transaction[]>
 }

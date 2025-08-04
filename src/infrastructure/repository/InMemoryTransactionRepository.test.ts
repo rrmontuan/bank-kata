@@ -10,13 +10,13 @@ describe('InMemoryTransactionRepository', () => {
     const transaction = new Transaction(account.getId(), 100)
     await repository.save(transaction)
 
-    const retrievedTransactions = await repository.getAllByAccountId('123')
+    const retrievedTransactions = await repository.findAllByAccountId('123')
     expect(retrievedTransactions).toEqual([transaction])
   })
 
   it('should return an empty list if there are no transactions', async () => {
     const repository = new InMemoryTransactionRepository()
-    const retrievedTransactions = await repository.getAllByAccountId('123')
+    const retrievedTransactions = await repository.findAllByAccountId('123')
     expect(retrievedTransactions).toEqual([])
   })
 })
