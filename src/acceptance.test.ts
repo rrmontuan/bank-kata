@@ -4,11 +4,13 @@ import { PrintStatement } from "./application/usecase/PrintStatement";
 import { Withdraw } from "./application/usecase/Withdraw";
 import { ConsolePrinter } from "./infrastructure/output/ConsolePrinter";
 import { InMemoryAccountRepository } from "./infrastructure/repository/InMemoryAccountRepository";
+import { InMemoryTransactionRepository } from "./infrastructure/repository/InMemoryTransactionRepository";
 
 const accountRepository = new InMemoryAccountRepository()
+const transactionRepository = new InMemoryTransactionRepository()
 const createAccount = new CreateAccount(accountRepository);
-const deposit = new Deposit();
-const withdraw = new Withdraw();
+const deposit = new Deposit(accountRepository, transactionRepository);
+const withdraw = new Withdraw(accountRepository, transactionRepository);
 const printStatement = new PrintStatement();
 
 describe("Acceptance Test", () => {
