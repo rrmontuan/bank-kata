@@ -3,8 +3,10 @@ import { Deposit } from "./application/usecase/Deposit";
 import { PrintStatement } from "./application/usecase/PrintStatement";
 import { Withdraw } from "./application/usecase/Withdraw";
 import { ConsolePrinter } from "./infrastructure/output/ConsolePrinter";
+import { InMemoryAccountRepository } from "./infrastructure/repository/InMemoryAccountRepository";
 
-const createAccount = new CreateAccount();
+const accountRepository = new InMemoryAccountRepository()
+const createAccount = new CreateAccount(accountRepository);
 const deposit = new Deposit();
 const withdraw = new Withdraw();
 const printStatement = new PrintStatement();

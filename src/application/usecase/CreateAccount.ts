@@ -1,3 +1,5 @@
+import { Account } from "../../domain/entity/Account";
+import { AccountRepository } from "../repository/AccountRepository";
 import { UseCase } from "./Usecase";
 
 export type CreateAccountParams = {
@@ -9,7 +11,13 @@ export type CreateAccountResult = {
 }
 
 export class CreateAccount implements UseCase<CreateAccountParams, CreateAccountResult> {
+  constructor(private readonly accountRepository: AccountRepository) {}
+
   async execute(params: CreateAccountParams): Promise<CreateAccountResult> {
-    return { id: '123' }
+    const account = Account.create(params.holder)
+
+    await this.accountRepository.save(account)
+
+    return { id: account.getId() }
   }
 }
