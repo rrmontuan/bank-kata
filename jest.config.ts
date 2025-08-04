@@ -4,7 +4,7 @@ const config: JestConfigWithTsJest = {
     roots: ["<rootDir>/src"],
     collectCoverageFrom: [
       '<rootDir>/src/**/*.ts',
-      '<rootDir>/src/index.ts',
+      '!<rootDir>/src/index.ts',
     ],
     coverageDirectory: "coverage",
     testEnvironment: "node",
